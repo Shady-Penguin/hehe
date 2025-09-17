@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Does this poor little thing needs help?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            60% { transform: translateX(-10px); }
+            80% { transform: translateX(10px); }
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        
+        .heart-animation {
+            animation: heartFloat 3s ease-out forwards;
+        }
+        
+        .tear-drop {
+            position: absolute;
+            width: 8px;
+            height: 16px;
+            background: linear-gradient(to bottom, #a0d2eb, #d0bdf4);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+        }
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .btn-yes:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .btn-no:hover {
+            transform: scale(0.9) rotate(-5deg);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4">
+    <div id="vanta-bg" class="fixed inset-0 -z-10"></div>
+    
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-xl overflow-hidden p-8 text-center" 
+         data-aos="zoom-in" data-aos-duration="800">
+        <div class="relative mb-6">
+            <img src="https://i.pinimg.com/originals/d4/ea/71/d4ea718b67ee7f3f24f722858840604d.jpg" alt="Chibi Character" 
+                 class="w-40 h-40 mx-auto rounded-full border-4 border-pink-300 bounce">
+            <div class="absolute -bottom-2 -right-2 bg-yellow-200 rounded-full p-2">
+                <i data-feather="heart" class="text-pink-500 w-6 h-6"></i>
+            </div>
+        </div>
+        
+        <h1 class="text-3xl font-bold text-pink-600 mb-6">Does this poor little thing needs help?<br><span class="text-xl text-purple-500">If you press YES you're a poor little thing<br>Press NO if you're a fine lady.<br>Choose wisely according to your status!</span></h1>
+        
+        <div class="flex justify-center space-x-6 mt-8">
+            <button id="btn-yes" class="btn-yes px-8 py-3 bg-gradient-to-r from-green-400 to-blue-500 text-white rounded-full font-bold text-lg transition-all duration-300 hover:from-green-500 hover:to-blue-600">
+                Yes <i data-feather="heart" class="inline ml-2 text-pink-500"></i>
+            </button>
+            <button id="btn-no" class="btn-no px-8 py-3 bg-gradient-to-r from-red-400 to-pink-500 text-white rounded-full font-bold text-lg transition-all duration-300 hover:from-red-500 hover:to-pink-600">
+                No <i data-feather="cloud-rain" class="inline ml-2 text-blue-400"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="yes-response" class="hidden max-w-md w-full bg-white rounded-3xl shadow-xl overflow-hidden p-8 text-center mt-8" data-aos="fade-up">
+        <div class="mb-6">
+            <img src="https://i.pinimg.com/originals/d4/ea/71/d4ea718b67ee7f3f24f722858840604d.jpg" alt="Chibi Character" class="w-40 h-40 mx-auto rounded-full border-4 border-green-300 pulse">
+        </div>
+        <h2 class="text-2xl font-bold text-green-600 mb-4">You're amazing! <i data-feather="award" class="inline"></i></h2>
+        <p class="text-gray-700">This little one is so grateful for your kindness! Together we can make the world a better place.</p>
+        <div class="mt-6 animate-bounce">
+            <img src="http://static.photos/cute/120x120/42" alt="Happy stars" class="mx-auto">
+        </div>
+        <div class="mt-4">
+            <button onclick="showConfetti()" class="px-4 py-2 bg-yellow-300 text-yellow-800 rounded-full hover:bg-yellow-400 transition mr-3">
+                Celebrate! <i data-feather="party" class="inline ml-1"></i>
+            </button>
+            <button onclick="showHeart()" class="px-4 py-2 bg-pink-300 text-pink-800 rounded-full hover:bg-pink-400 transition">
+                Send Love <i data-feather="heart" class="inline ml-1"></i>
+            </button>
+        </div>
+        <button onclick="resetPage()" class="mt-6 px-6 py-2 bg-blue-400 text-white rounded-full hover:bg-blue-500 transition">
+            Start Over <i data-feather="refresh-cw" class="inline ml-1"></i>
+        </button>
+    </div>
+
+    <div id="no-response" class="hidden max-w-md w-full bg-white rounded-3xl shadow-xl overflow-hidden p-8 text-center mt-8" data-aos="fade-up">
+        <div class="mb-6">
+            <img src="https://i.pinimg.com/originals/d4/ea/71/d4ea718b67ee7f3f24f722858840604d.jpg" alt="Chibi Character" class="w-40 h-40 mx-auto rounded-full border-4 border-red-300">
+        </div>
+        <h2 class="text-2xl font-bold text-red-600 mb-4">Oh no! <i data-feather="frown" class="inline"></i></h2>
+        <p class="text-gray-700">How could you? Look how sad this makes them! Maybe reconsider?</p>
+        <div class="mt-4 animate-pulse">
+            <img src="http://static.photos/cute/120x120/43" alt="Tear drops" class="mx-auto">
+        </div>
+        <div class="mt-4">
+            <button onclick="begForMercy()" class="px-4 py-2 bg-blue-300 text-blue-800 rounded-full hover:bg-blue-400 transition mr-3">
+                Please! <i data-feather="help-circle" class="inline ml-1"></i>
+            </button>
+            <button onclick="showTears()" class="px-4 py-2 bg-purple-300 text-purple-800 rounded-full hover:bg-purple-400 transition">
+                Cry More <i data-feather="droplet" class="inline ml-1"></i>
+            </button>
+        </div>
+        <div class="mt-6">
+            <button onclick="showYesResponse()" class="px-6 py-2 bg-pink-400 text-white rounded-full hover:bg-pink-500 transition mr-3">
+                Change Answer <i data-feather="edit" class="inline ml-1"></i>
+            </button>
+            <button onclick="runAway()" class="px-6 py-2 bg-gray-300 text-gray-700 rounded-full hover:bg-gray-400 transition">
+                I'm Heartless <i data-feather="x" class="inline ml-1"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        AOS.init();
+        feather.replace();
+        
+        // Interactive background
+        document.addEventListener('DOMContentLoaded', function() {
+            VANTA.GLOBE({
+                el: "#vanta-bg",
+                mouseControls: true,
+                touchControls: true,
+                gyroControls: false,
+                minHeight: 200.00,
+                minWidth: 200.00,
+                scale: 1.00,
+                scaleMobile: 1.00,
+                color: 0xff9a9e,
+                backgroundColor: 0xffd6d8,
+                size: 0.8
+            });
+            
+            // Button interactions
+            document.getElementById('btn-yes').addEventListener('click', showYesResponse);
+            document.getElementById('btn-no').addEventListener('click', showNoResponse);
+        });
+
+        function showYesResponse() {
+            document.querySelector('.max-w-md:not(.hidden)').classList.add('hidden');
+            
+            // Exploding hearts animation
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '<i data-feather="heart" class="text-pink-500"></i>';
+                    heart.className = 'absolute text-2xl heart-animation';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    document.body.appendChild(heart);
+                    feather.replace();
+                    
+                    anime({
+                        targets: heart,
+                        translateY: [0, -100],
+                        translateX: [0, (Math.random() - 0.5) * 100],
+                        scale: [0, 1.5],
+                        opacity: [1, 0],
+                        duration: 2000,
+                        easing: 'easeOutExpo',
+                        complete: () => heart.remove()
+                    });
+                }, i * 100);
+            }
+            
+            // Rainbow text animation
+            anime({
+                targets: '#yes-response h2',
+                color: [
+                    '#ff0000',
+                    '#ff7f00',
+                    '#ffff00', 
+                    '#00ff00',
+                    '#0000ff',
+                    '#4b0082',
+                    '#9400d3'
+                ],
+                duration: 3000,
+                loop: true,
+                direction: 'alternate'
+            });
+            
+            // Bouncing stars
+            anime({
+                targets: '#yes-response img',
+                rotate: 360,
+                scale: [1, 1.2, 1],
+                duration: 1500,
+                loop: true,
+                easing: 'easeInOutQuad'
+            });
+            
+            document.getElementById('yes-response').classList.remove('hidden');
+        }
+
+        function showNoResponse() {
+            document.querySelector('.max-w-md:not(.hidden)').classList.add('hidden');
+            
+            // Earthquake effect
+            anime({
+                targets: '#no-response',
+                translateX: [
+                    {value: 30, duration: 50},
+                    {value: -30, duration: 50},
+                    {value: 20, duration: 50},
+                    {value: -20, duration: 50},
+                    {value: 10, duration: 50},
+                    {value: -10, duration: 50},
+                    {value: 0, duration: 50}
+                ],
+                duration: 400
+            });
+            
+            // Broken heart rain
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '<i data-feather="heart" class="text-red-500"></i>';
+                    heart.className = 'absolute text-xl';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '-20px';
+                    heart.style.transform = 'rotate(45deg)';
+                    document.getElementById('no-response').appendChild(heart);
+                    feather.replace();
+                    
+                    anime({
+                        targets: heart,
+                        translateY: '100vh',
+                        rotate: 360,
+                        opacity: [1, 0],
+                        duration: 2000,
+                        easing: 'easeInQuad',
+                        complete: () => heart.remove()
+                    });
+                }, i * 150);
+            }
+            
+            // Crying animation
+            anime({
+                targets: '#no-response img',
+                translateY: [0, -10, 0],
+                duration: 800,
+                loop: true,
+                easing: 'easeInOutSine'
+            });
+            
+            // Flashing warning colors
+            anime({
+                targets: '#no-response h2',
+                color: ['#ff0000', '#000000'],
+                duration: 500,
+                loop: true,
+                direction: 'alternate'
+            });
+            
+            document.getElementById('no-response').classList.remove('hidden');
+        }
+
+        function createConfetti() {
+            const colors = ['#ff9a9e', '#fad0c4', '#a18cd1', '#fbc2eb', '#ffecd2', '#fcb69f'];
+            const container = document.querySelector('.confetti-container');
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(confetti);
+            }
+        }
+
+        function animateHeart(element) {
+            const startX = Math.random() * window.innerWidth;
+            const startY = window.innerHeight;
+            
+            element.style.left = startX + 'px';
+            element.style.top = startY + 'px';
+            
+            anime({
+                targets: element,
+                translateY: -window.innerHeight,
+                rotate: 360,
+                opacity: [1, 0],
+                duration: 3000,
+                easing: 'easeOutExpo',
+                complete: () => element.remove()
+            });
+        }
+
+        function createTears() {
+            const container = document.querySelector('.tears-container');
+            
+            setInterval(() => {
+                const tear = document.createElement('div');
+                tear.className = 'tear-drop';
+                tear.style.left = Math.random() * 100 + '%';
+                container.appendChild(tear);
+                
+                anime({
+                    targets: tear,
+                    translateY: 100,
+                    opacity: [1, 0],
+                    duration: 1000,
+                    easing: 'easeInQuad',
+                    complete: () => tear.remove()
+                });
+            }, 300);
+        }
+
+        function resetPage() {
+            document.getElementById('yes-response').classList.add('hidden');
+            document.getElementById('no-response').classList.add('hidden');
+            document.querySelector('.max-w-md.hidden').classList.remove('hidden');
+        }
+
+        function showConfetti() {
+            const yesResponse = document.getElementById('yes-response');
+            yesResponse.innerHTML += `
+                <div class="confetti-container absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none"></div>
+            `;
+            createConfetti();
+            feather.replace();
+        }
+
+        function showHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-animation absolute';
+            heart.innerHTML = '<i data-feather="heart" class="text-red-500 w-12 h-12"></i>';
+            document.getElementById('yes-response').appendChild(heart);
+            animateHeart(heart);
+            feather.replace();
+        }
+
+        function begForMercy() {
+            const noResponse = document.getElementById('no-response');
+            noResponse.querySelector('img').classList.add('animate-bounce');
+            noResponse.querySelector('h2').innerHTML = 'PLEASE PLEASE PLEASE! <i data-feather="alert-circle"></i>';
+            feather.replace();
+        }
+
+        function showTears() {
+            const tears = document.createElement('div');
+            tears.className = 'tears-container absolute top-0 left-0 w-full h-20 overflow-hidden';
+            document.getElementById('no-response').appendChild(tears);
+            createTears();
+        }
+
+        function runAway() {
+            const noResponse = document.getElementById('no-response');
+            noResponse.innerHTML = `
+                <div class="mb-6">
+                    <img src="https://i.pinimg.com/originals/d4/ea/71/d4ea718b67ee7f3f24f722858840604d.jpg" alt="Chibi Character" class="w-40 h-40 mx-auto rounded-full border-4 border-red-500">
+                </div>
+                <h2 class="text-2xl font-bold text-red-700 mb-4">Fine! Be that way! <i data-feather="x-octagon"></i></h2>
+                <p class="text-gray-700">The animal has run away in tears. Are you happy now?</p>
+                <button onclick="resetPage()" class="mt-6 px-6 py-2 bg-gray-500 text-white rounded-full hover:bg-gray-600 transition">
+                    I Regret This <i data-feather="corner-down-left" class="inline ml-1"></i>
+                </button>
+            `;
+            feather.replace();
+        }
+    </script>
+</body>
+</html>
